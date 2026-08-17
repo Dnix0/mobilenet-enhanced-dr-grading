@@ -1,0 +1,79 @@
+{
+  "project": "5-class diabetic retinopathy grading",
+  "model": {
+    "name": "MobileNetEnhanced",
+    "num_classes": 5,
+    "class_names": [
+      "Healthy",
+      "Mild",
+      "Moderate",
+      "Severe",
+      "Proliferative"
+    ],
+    "input_size": 384,
+    "dropout": 0.5
+  },
+  "training": {
+    "batch_size": 32,
+    "num_workers": 2,
+    "epochs": 60,
+    "early_stopping_patience": 6,
+    "best_metric": "macro_f1",
+    "seed": 123
+  },
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001
+  },
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "mode": "min",
+    "factor": 0.5,
+    "patience": 3
+  },
+  "loss": {
+    "name": "OrdinalLoss",
+    "ordinal_lambda": 0.35,
+    "ordinal_power": 2.0,
+    "class_weights": true,
+    "weighted_sampler": false,
+    "label_smoothing": false
+  },
+  "augmentation": {
+    "random_resized_crop": {
+      "scale": [
+        0.9,
+        1.0
+      ],
+      "ratio": [
+        0.97,
+        1.03
+      ]
+    },
+    "horizontal_flip_probability": 0.5,
+    "rotation_degrees": 10,
+    "affine_translate": [
+      0.03,
+      0.03
+    ],
+    "affine_scale": [
+      0.95,
+      1.05
+    ],
+    "color_jitter": {
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.15,
+      "hue": 0.03
+    },
+    "vertical_flip": false,
+    "clahe": false,
+    "ben_graham": false
+  },
+  "evaluation": {
+    "accuracy": 0.7583,
+    "macro_f1": 0.7335,
+    "qwk": 0.8376
+  }
+}
